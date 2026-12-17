@@ -1,0 +1,145 @@
+/* Immagine coordinata AI a Scuola – Liceo Norberto Rosa.
+   Regole d'uso: README.md. Esempi dal vivo: tavole.html.
+   Si copia nei progetti insieme alla cartella font/ e non si modifica lì: le varianti nascono qui. */
+
+@font-face { font-family: "Titillium Web"; src: url(font/titillium-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url(font/titillium-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Titillium Web"; src: url(font/titillium-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+
+  /* Istituzionali */
+  --petrolio: #105d71;        /* il colore del logo: titoli, link, azione principale */
+  --petrolio-scuro: #0b4252;  /* passaggio del mouse sull'azione principale */
+  --notte: #0b1733;           /* cielo della copertina, tratto delle icone nei dischi */
+  --cielo: #14527c;
+  --orizzonte: #7cc6dc;
+
+  /* Testi e superfici */
+  --testo: #17324d;
+  --tenue: #455b71;           /* testi secondari */
+  --fondo: #fff;
+  --velo: #eef4f6;            /* zone di servizio, righe evidenziate */
+  --filo: #cfdde3;            /* divisori e filo della rete: mai bordo di un campo */
+  --bordo-campo: #6f8797;
+
+  /* Figure della scuola: solo dentro i dischi. Stessi valori di home/categorie.json */
+  --docenti: #22a7ff;
+  --docenti-sostegno: #ff3db0;
+  --tecnici-laboratorio: #55d010;
+  --collaboratori-scolastici: #ffa005;
+  --amministrativi: #ffe400;
+  --dirigenti: #ff6a2b;
+  --comuni: #5fd3d6;
+
+  /* Esiti: testo e fondo si usano in coppia */
+  --riuscito: #3c6b0c;  --riuscito-fondo: #f0f7e4;
+  --attenzione: #7a4700; --attenzione-fondo: #fff3d1;
+  --errore: #b02000;    --errore-fondo: #fdece7;
+
+  --fuoco: #d6158a;           /* contorno da tastiera; bianco sulle superfici scure */
+
+  --titoli: "Century Gothic", "URW Gothic", "Titillium Web", "Segoe UI", sans-serif;
+  --corpo: "Titillium Web", "Segoe UI", system-ui, sans-serif;
+  --codice: Consolas, ui-monospace, monospace;
+
+  --raggio: 4px;
+  --ombra: 0 2px 7px rgb(0 0 0 / .17);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fondo); color: var(--testo); font: 400 1.0625rem/1.5 var(--corpo); }
+h1, h2, h3 { margin: 0; color: var(--petrolio); font-family: var(--titoli); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; }
+a { color: var(--petrolio); text-underline-offset: .2em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--fuoco); outline-offset: 3px; }
+.nr-scuro :focus-visible { outline-color: #fff; }
+
+.nr-largo { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.nr-tenue { color: var(--tenue); }
+
+/* Disco della figura: <span class="nr-disco" style="--colore:var(--dirigenti)"><svg viewBox="0 0 24 24">…</svg></span> */
+.nr-disco { display: inline-grid; place-items: center; flex: none; width: var(--lato, 4rem); height: var(--lato, 4rem); border-radius: 50%; background: var(--colore, #b9cbd6); }
+.nr-disco svg { width: 54%; fill: none; stroke: var(--notte); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Barra dei software: logo, filo, disco della figura, nome */
+.nr-barra { background: var(--fondo); border-bottom: 1px solid var(--filo); }
+.nr-barra > .nr-largo { display: flex; align-items: center; gap: .75rem; min-height: 5rem; padding-block: .75rem; }
+.nr-barra img { display: block; height: 3.25rem; width: auto; }
+.nr-barra .nr-disco { --lato: 2.5rem; }
+.nr-nome { color: var(--petrolio); font: 700 1.25rem/1.2 var(--titoli); }
+.nr-filo { flex: 0 1 4rem; min-width: 1rem; height: 3px; margin-right: -.75rem; background: var(--filo); }
+.nr-barra .nr-fine { margin-left: auto; }
+
+/* Bottoni */
+.nr-bottone { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.125rem; border: 1px solid var(--petrolio); border-radius: var(--raggio); background: #fff; color: var(--petrolio); font-weight: 600; line-height: 1.25; text-decoration: none; cursor: pointer; }
+.nr-bottone:hover { background: var(--velo); }
+.nr-bottone.primario { background: var(--petrolio); color: #fff; }
+.nr-bottone.primario:hover { background: var(--petrolio-scuro); border-color: var(--petrolio-scuro); }
+.nr-bottone.grave { border-color: var(--errore); color: var(--errore); }
+.nr-bottone.grave:hover { background: var(--errore-fondo); }
+.nr-bottone:disabled { border-color: var(--filo); background: var(--velo); color: var(--tenue); cursor: not-allowed; }
+
+/* Campi: <label class="nr-campo">Nome <input> <small>Aiuto</small></label> */
+.nr-campo { display: grid; gap: .25rem; font-weight: 600; }
+.nr-campo small { color: var(--tenue); font-size: .9375rem; font-weight: 400; }
+.nr-campo :is(input, select, textarea) { width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); background: #fff; font-weight: 400; }
+.nr-campo [aria-invalid=true] { border: 2px solid var(--errore); }
+.nr-campo .errore { color: var(--errore); }
+input:is([type=checkbox], [type=radio], [type=range]) { accent-color: var(--petrolio); }
+
+/* Scheda: solo per oggetti che si aprono o si scelgono, non per incorniciare ogni sezione */
+.nr-scheda { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem; border-radius: var(--raggio); background: #fff; box-shadow: var(--ombra); color: inherit; text-decoration: none; }
+.nr-scheda strong { color: var(--petrolio); font: 700 1.1875rem/1.3 var(--titoli); }
+a.nr-scheda:hover { box-shadow: 0 0 0 2px var(--petrolio), 0 4px 12px rgb(0 0 0 / .2); }
+a.nr-scheda:hover strong { text-decoration: underline; }
+
+/* Messaggi */
+.nr-messaggio { padding: .75rem 1rem; border-radius: var(--raggio); background: var(--velo); }
+.nr-messaggio strong { display: block; }
+.nr-messaggio.riuscito { background: var(--riuscito-fondo); color: var(--riuscito); }
+.nr-messaggio.attenzione { background: var(--attenzione-fondo); color: var(--attenzione); }
+.nr-messaggio.errore { background: var(--errore-fondo); color: var(--errore); }
+
+/* Passi di una procedura: <ol class="nr-passi"><li class="fatto">…<li aria-current="step">… */
+.nr-passi { display: flex; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+.nr-passi li { position: relative; flex: 1; display: grid; justify-items: center; gap: .375rem; color: var(--tenue); text-align: center; line-height: 1.25; counter-increment: passo; }
+.nr-passi li::before { content: counter(passo); position: relative; z-index: 1; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 3px solid var(--filo); border-radius: 50%; background: #fff; color: var(--tenue); font-weight: 700; }
+.nr-passi li + li::after { content: ""; position: absolute; top: calc(1.125rem - 1.5px); right: 50%; width: 100%; height: 3px; background: var(--filo); }
+.nr-passi .fatto::before { border-color: var(--petrolio); color: var(--petrolio); }
+.nr-passi .fatto::before { content: "✓"; }
+.nr-passi [aria-current=step] { color: var(--petrolio); font-weight: 700; }
+.nr-passi [aria-current=step]::before { border-color: var(--petrolio); background: var(--petrolio); color: #fff; }
+.nr-passi .fatto + li::after { background: var(--petrolio); }
+
+/* Tabelle */
+.nr-tabella { width: 100%; border-collapse: collapse; }
+.nr-tabella :is(th, td) { padding: .625rem .75rem; border-bottom: 1px solid var(--filo); text-align: left; vertical-align: top; }
+.nr-tabella th { color: var(--petrolio); font-weight: 600; }
+.nr-tabella thead th { border-bottom: 2px solid var(--petrolio); }
+.nr-tabella .numero { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Testata illustrata: solo per pagine di presentazione. Il testo sta nella parte scura. */
+.nr-testata { position: relative; overflow: hidden; padding-bottom: 12rem; color: #fff; background: linear-gradient(var(--notte) 25%, var(--cielo) 62%, var(--orizzonte)); }
+.nr-testata::after { content: ""; position: absolute; inset: auto 0 0; height: 11rem; background: url(profilo.svg) center bottom / cover no-repeat; }
+.nr-testata h1 { color: #fff; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.02; text-transform: uppercase; }
+.nr-testata p { max-width: 34rem; font-size: 1.25rem; }
+
+.nr-piede { margin-top: 3rem; padding-block: 1.5rem; background: var(--petrolio); color: #fff; }
+.nr-piede a { color: #fff; }
+
+@media (max-width: 40rem) {
+  .nr-barra img { height: 2.5rem; }
+  .nr-filo { display: none; }
+  .nr-passi li { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media print {
+  .nr-barra, .nr-piede, .nr-bottone { display: none; }
+  .nr-scheda { box-shadow: none; border: 1px solid var(--filo); }
+}

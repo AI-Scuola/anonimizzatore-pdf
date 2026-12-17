@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Anonimizzatore PDF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/stile.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nr-barra"><div class="nr-largo">
+  <img src="/static/logo/logo.png" alt="Liceo Norberto Rosa">
+  <span class="nr-filo"></span>
+  <span class="nr-disco" style="--colore:var(--dirigenti)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M14 14h2"/></svg></span>
+  <h1 class="nr-nome">Anonimizzatore PDF</h1>
+  <span id="model-status" class="nr-fine nr-tenue" role="status"></span>
+</div></header>
+
+<div id="toolbar">
+  <button class="nr-bottone primario" id="btn-open">Apri PDF</button>
+  <input id="file-input" type="file" accept="application/pdf,.pdf" hidden>
+  <span id="doc-name" class="doc-name"></span>
+  <div class="counters" id="counters" hidden>
+    <span class="chip nero" id="c-nero"></span>
+    <span class="chip giallo" id="c-giallo"></span>
+    <span class="chip warn" id="c-notext" hidden></span>
+  </div>
+  <div class="spacer"></div>
+  <button class="nr-bottone" id="btn-undo" title="Ctrl+Z" disabled>Annulla</button>
+  <button class="nr-bottone" id="btn-redo" title="Ctrl+Y" disabled>Ripeti</button>
+  <button class="nr-bottone" id="btn-load" disabled>Carica revisione</button>
+  <input id="session-input" type="file" accept=".json,application/json" hidden>
+  <button class="nr-bottone" id="btn-save" disabled>Salva revisione</button>
+  <button class="nr-bottone" id="btn-export" disabled>Esporta PDF anonimizzato</button>
+</div>
+
+<div id="warnings" role="status"></div>
+
+<main id="main">
+  <section id="viewer">
+    <div id="dropzone">
+      <p><strong>Trascina qui un PDF</strong> oppure usa “Apri PDF”.</p>
+      <p class="nr-tenue">Il documento resta su questo computer: nessun dato viene inviato in rete.</p>
+    </div>
+    <div id="pages"></div>
+  </section>
+  <aside id="sidebar">
+    <div class="side-head">
+      <h2>Nomi trovati</h2>
+      <select id="filter" aria-label="Mostra">
+        <option value="all">tutti</option>
+        <option value="giallo">solo gialli</option>
+        <option value="nero">solo neri</option>
+        <option value="scartato">solo scartati</option>
+      </select>
+    </div>
+    <div class="legend">
+      <span><i class="sw nero"></i>nero: oscurato</span>
+      <span><i class="sw giallo"></i>giallo: da rivedere</span>
+      <label><input type="checkbox" id="show-discarded"> Mostra scartati</label>
+    </div>
+    <ul id="groups"></ul>
+    <div class="help">
+      <p><b>Clic</b> o <b>Invio</b> su una zona: nero → giallo → scartato.</p>
+      <p><b>N</b> / <b>G</b> / <b>S</b>: nero, giallo, scarta la zona selezionata.
+         Con <b>Maiusc</b> vale per tutte le occorrenze dello stesso testo.</p>
+      <p><b>Trascina</b> sulla pagina per aggiungere una zona nera. <b>Canc</b> elimina una zona manuale.</p>
+    </div>
+  </aside>
+</main>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <h2 id="modal-title"></h2>
+  <p id="modal-text"></p>
+  <div id="modal-buttons" class="modal-buttons"></div>
+</dialog>
+<div id="busy" class="busy" role="status" hidden><div class="spinner"></div><span id="busy-text">Analisi in corso…</span></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* Solo ciò che è specifico: colori, caratteri e componenti comuni sono in stile.css */
+:root { --evidenza: #ffd600; --evidenza-bordo: #a88700; } /* giallo stampato anche nel PDF esportato */
+body { height: 100vh; display: flex; flex-direction: column; background: var(--velo); }
+.nr-barra > .nr-largo, #toolbar { max-width: none; padding-inline: clamp(1rem, 2vw, 1.5rem); }
+
+#toolbar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding-block: .625rem; background: var(--fondo); border-bottom: 1px solid var(--filo); }
+#toolbar .nr-bottone { white-space: nowrap; }
+.doc-name { max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tenue); }
+.spacer { flex: 1; }
+.counters { display: flex; flex-wrap: wrap; gap: .375rem; }
+.chip { padding: .125rem .5rem; border-radius: var(--raggio); font-size: .9375rem; font-weight: 600; }
+.chip.nero { background: #000; color: #fff; }
+.chip.giallo { background: var(--evidenza); color: var(--notte); }
+.chip.warn { background: var(--attenzione-fondo); color: var(--attenzione); }
+
+#warnings { padding-inline: clamp(1rem, 2vw, 1.5rem); }
+#warnings .nr-messaggio { margin-top: .5rem; font-size: .9375rem; }
+
+#main { flex: 1; display: flex; min-height: 0; }
+#viewer { flex: 1; min-width: 0; overflow: auto; padding: 1.5rem; }
+#dropzone { max-width: 36rem; margin: 3rem auto; padding: 2.5rem; text-align: center; background: var(--fondo); border: 2px dashed var(--bordo-campo); border-radius: var(--raggio); }
+#dropzone.drag { border-color: var(--petrolio); background: var(--velo); }
+
+.page { position: relative; margin: 0 auto 2.5rem; background: #fff; box-shadow: var(--ombra); user-select: none; }
+.page img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.page .num { position: absolute; top: -1.375rem; left: 0; font-size: .875rem; color: var(--tenue); }
+.page.notext::after, .page.ocr::after { position: absolute; bottom: 100%; right: 0; padding: 0 .5rem; border-radius: var(--raggio); background: var(--attenzione-fondo); color: var(--attenzione); font-size: .875rem; }
+.page.notext::after { content: "Senza testo: oscura a mano"; }
+.page.ocr::after { content: "Letta con OCR: controlla con attenzione"; }
+.overlay { position: absolute; inset: 0; cursor: crosshair; }
+
+.box { position: absolute; cursor: pointer; }
+.box.nero { background: rgb(0 0 0 / .62); outline: 1px solid #000; }
+.box.giallo { background: rgb(255 214 0 / .45); outline: 2px solid var(--evidenza-bordo); }
+.box.scartato { outline: 1px dashed var(--bordo-campo); display: none; }
+.show-discarded .box.scartato { display: block; }
+.box.selected, .box:focus-visible { outline: 3px solid var(--fuoco); outline-offset: 1px; z-index: 2; }
+.drawing { position: absolute; background: rgb(0 0 0 / .35); outline: 1px dashed #000; pointer-events: none; }
+
+#sidebar { width: 24rem; display: flex; flex-direction: column; min-height: 0; background: var(--fondo); border-left: 1px solid var(--filo); }
+.side-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 1rem .375rem; }
+#filter { min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); background: #fff; }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0 1rem .5rem; font-size: .9375rem; color: var(--tenue); }
+.sw { display: inline-block; width: .875rem; height: .875rem; margin-right: .25rem; vertical-align: -.125rem; }
+.sw.nero { background: #000; }
+.sw.giallo { background: var(--evidenza); }
+#groups { flex: 1; overflow: auto; margin: 0; padding: 0 .75rem; list-style: none; border-top: 1px solid var(--filo); }
+#groups li { display: flex; align-items: center; gap: .25rem; padding: .25rem; border-bottom: 1px solid var(--filo); }
+#groups .label { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#groups .label:hover { text-decoration: underline; }
+#groups .label small { color: var(--tenue); font-size: .875rem; }
+.dot { flex: none; width: .75rem; height: .75rem; outline: 1px solid var(--bordo-campo); }
+.dot.nero { background: #000; }
+.dot.giallo { background: var(--evidenza); }
+.dot.scartato { outline-style: dashed; }
+.dot.misto { background: linear-gradient(90deg, #000 50%, var(--evidenza) 50%); }
+.mini { flex: none; width: 2.25rem; min-height: 2.75rem; border: 1px solid var(--bordo-campo); border-radius: var(--raggio); background: #fff; color: var(--petrolio); font-weight: 600; cursor: pointer; }
+.mini:hover { background: var(--velo); }
+.mini[aria-pressed=true] { background: var(--petrolio); color: #fff; }
+.help { padding: .75rem 1rem; font-size: .9375rem; line-height: 1.35; color: var(--tenue); border-top: 1px solid var(--filo); }
+.help p { margin: .25rem 0; }
+
+#modal { max-width: 34rem; padding: 1.5rem; border: 0; border-radius: var(--raggio); color: var(--testo); box-shadow: var(--ombra); }
+#modal::backdrop { background: rgb(11 23 51 / .6); }
+.modal-buttons { display: flex; gap: .5rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 1.25rem; }
+.busy { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1rem; text-align: center; background: rgb(255 255 255 / .88); }
+.spinner { width: 2.5rem; height: 2.5rem; border: 4px solid var(--filo); border-top-color: var(--petrolio); border-radius: 50%; animation: gira .9s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.toast { position: fixed; bottom: 1.25rem; left: 50%; z-index: 70; width: max-content; max-width: calc(100% - 2rem); transform: translateX(-50%); padding: .625rem 1rem; border-radius: var(--raggio); background: var(--notte); color: #fff; }
+.toast.error { background: var(--errore); }
+
+@media (max-width: 56rem) {
+  body { height: auto; min-height: 100vh; }
+  #main { flex-direction: column; }
+  #viewer { flex: none; width: 100%; padding: 1.5rem 1rem; overflow: auto hidden; }
+  #sidebar { width: 100%; border-left: 0; border-top: 1px solid var(--filo); }
+  #dropzone { margin: 1rem auto; padding: 1.5rem; }
+  .spacer { display: none; }
+}
+@media (max-width: 40rem) { #model-status { display: none; } }

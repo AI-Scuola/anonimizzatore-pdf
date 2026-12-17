@@ -1,0 +1,27 @@
+[detect]
+soglia_nero = 0.70
+soglia_giallo = 0.35
+modello_gliner = "urchade/gliner_multi-v2.1"
+etichette = ["persona", "person"]
+# caratteri per blocco di testo passato al modello e sovrapposizione tra blocchi
+blocco_caratteri = 1200
+sovrapposizione_caratteri = 200
+
+[export]
+dpi = 300
+margine_pt = 1.5
+margine_ocr_pt = 3.0       # margine più ampio per i nomi trovati con l'OCR
+formato_immagine = "png"   # "png" oppure "jpeg"
+qualita_jpeg = 90
+
+[ocr]
+attivo = true
+lingua = "ita+eng"        # dati in models/tessdata (scripts/download_models.py)
+dpi = 300
+riduci_rumore = true        # filtro anti-puntini prima dell'OCR
+pagine_con_immagini = true  # legge con OCR anche le immagini grandi di pagine che hanno già testo
+soglia_area_immagini = 0.25
+
+[server]
+host = "127.0.0.1"
+porta = 8765

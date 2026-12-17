@@ -1,0 +1,34 @@
+# Dati locali e riservati: non vanno mai pubblicati
+dati-locali/
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+!.env.example
+
+# Dipendenze e file generati
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.log
+
+# Sistema operativo ed editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+.claude/
+
+# Dati di questo software: modelli scaricati, documenti e revisioni (contengono nomi)
+models/
+.pytest_cache/
+tests/fixtures/out/
+*.pdf
+*.revisione.json

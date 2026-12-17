@@ -1,0 +1,51 @@
+#!/bin/sh
+# Dopo ogni commit allinea il branch con GitHub: prima scarica (pull), poi carica (push).
+# Il commit locale resta valido anche se l'allineamento non riesce.
+# Per saltarlo una volta: SENZA_SYNC=1 git commit ...
+[ -n "$SENZA_SYNC" ] && exit 0
+export SENZA_SYNC=1 GIT_TERMINAL_PROMPT=0
+unset GIT_INDEX_FILE
+
+dir=$(git rev-parse --git-dir)
+[ -d "$dir/rebase-merge" ] || [ -d "$dir/rebase-apply" ] || [ -f "$dir/CHERRY_PICK_HEAD" ] && exit 0
+ramo=$(git symbolic-ref --quiet --short HEAD) || exit 0
+avvisa() { echo "[sync] $*" >&2; }
+
+if ! git fetch --quiet origin; then
+  avvisa "GitHub non raggiungibile. Il commit è salvato qui: verrà caricato con il prossimo."
+  exit 0
+fi
+
+# Il repository è pubblico: ciò che viene caricato va considerato divulgato, anche se poi lo si elimina.
+riservati=$(git -c core.quotePath=false log --format= --name-only --diff-filter=AMR HEAD --not --remotes=origin |
+  grep -iE '(^|/)(dati-locali|dati)/|(^|/)\.env($|\.)|archivio-anonimizzatore.*\.json$|\.(webm|wav|mp3|m4a|ogg|opus|sqlite3?|db)$' |
+  grep -v '\.env\.example$' | sort -u)
+if [ -n "$riservati" ]; then
+  avvisa "NON caricato: il commit contiene file che sembrano riservati:"
+  echo "$riservati" | sed 's/^/  - /' >&2
+  avvisa "Toglili con: git rm --cached <file>, poi git commit --amend"
+  exit 0
+fi
+
+if git rev-parse --quiet --verify "refs/remotes/origin/$ramo" >/dev/null; then
+  if ! git merge-base --is-ancestor "origin/$ramo" HEAD; then
+    case "$(git reflog -1 --format=%gs)" in
+      *"(amend)"*)
+        avvisa "NON caricato: hai modificato un commit già presente su GitHub. Meglio fare un commit nuovo."
+        exit 0 ;;
+    esac
+    if ! git rebase --quiet --autostash "origin/$ramo" >/dev/null 2>&1; then
+      git rebase --abort 2>/dev/null
+      avvisa "NON caricato: le modifiche su GitHub sono in conflitto con le tue. Esegui: git pull --rebase"
+      exit 0
+    fi
+    avvisa "Scaricate le modifiche da GitHub."
+  fi
+fi
+
+if git push --quiet --set-upstream origin "$ramo" >/dev/null; then
+  avvisa "$ramo allineato con GitHub."
+else
+  avvisa "Push non riuscito. Il commit è salvato qui: verrà caricato con il prossimo."
+fi
+exit 0
