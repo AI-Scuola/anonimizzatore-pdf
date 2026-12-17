@@ -22,13 +22,13 @@ Servono Windows, circa 2,5 GB liberi e una connessione a Internet solo per il pr
 2. Scarica [lo ZIP](https://github.com/AI-Scuola/anonimizzatore-pdf/archive/refs/heads/main.zip) ed estrailo.
 3. Fai doppio clic su `Avvia Anonimizzatore.bat`. La prima volta scarica librerie, modello di riconoscimento dei nomi (1,2 GB) e dati per l'OCR in italiano e inglese. Se il download si interrompe, riapri lo stesso file.
 
-Per disinstallare, cancella la cartella.
+Servono alcuni minuti, di più se la connessione è lenta. Per disinstallare, cancella la cartella; per togliere anche la copia delle librerie conservata da uv, esegui prima `uv cache clean`.
 
 ## Uso
 
 Fai doppio clic su `Avvia Anonimizzatore.bat`: si apre il browser su `http://127.0.0.1:8765/`. Per chiudere il programma, chiudi la finestra nera.
 
-1. **Apri PDF** (o trascinalo nella finestra). La prima analisi richiede circa 30 secondi per caricare il modello, le successive meno di un secondo a pagina.
+1. **Apri PDF** (o trascinalo nella finestra). Dopo l'avvio il modello impiega circa mezzo minuto a caricarsi; poi l'analisi richiede meno di un secondo per le pagine con testo e circa 5 secondi per quelle scansionate.
 2. **Rivedi**:
    - clic (o `Invio`) su una zona: nero → giallo → scartato;
    - `N` / `G` / `S` sulla zona selezionata; con `Maiusc` la scelta vale per tutte le occorrenze dello stesso testo;
