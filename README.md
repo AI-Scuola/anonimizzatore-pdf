@@ -108,6 +108,10 @@ Fa parte di [AI a Scuola](https://github.com/AI-Scuola/aiascuola), la raccolta d
 
 ## Fonti e licenze
 
+Anonimizzatore PDF è software libero, distribuito con licenza [GNU AGPL-3.0](LICENSE): puoi usarlo, modificarlo e ridistribuirlo. Se distribuisci una versione modificata, o la fai usare ad altri in rete, devi renderne disponibile il codice con la stessa licenza. Il programma è fornito senza garanzie.
+
+La licenza non riguarda il logo del Liceo Norberto Rosa, né i componenti di terzi, che mantengono le proprie:
+
 - OCR: [Tesseract](https://github.com/tesseract-ocr/tesseract) (Apache-2.0), già incluso in PyMuPDF: non va installato a parte; dati linguistici `tessdata_best` (Apache-2.0).
 - Modello: [`urchade/gliner_multi-v2.1`](https://huggingface.co/urchade/gliner_multi-v2.1), licenza Apache-2.0, con il tokenizer di `microsoft/mdeberta-v3-base` (MIT).
 - Elenchi di nomi, cognomi e parole ambigue: elenchi iniziali compilati a mano per questo progetto (nomi e cognomi italiani comuni), da ampliare. Se usi fonti esterne (es. dati ISTAT), annotane qui fonte e licenza.

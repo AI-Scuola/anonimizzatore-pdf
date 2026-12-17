@@ -2,6 +2,8 @@
 name = "anonimizzatore"
 version = "0.1.0"
 description = "Anonimizzatore PDF locale: oscura i nomi di persona, evidenzia i casi ambigui."
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "pymupdf>=1.24",
