@@ -108,6 +108,8 @@ Fa parte di [AI a Scuola](https://github.com/AI-Scuola/aiascuola), la raccolta d
 
 ## Fonti e licenze
 
+Copyright © 2026 Enrico Bassi e Liceo Norberto Rosa.
+
 Anonimizzatore PDF è software libero, distribuito con licenza [GNU AGPL-3.0](LICENSE): puoi usarlo, modificarlo e ridistribuirlo. Se distribuisci una versione modificata, o la fai usare ad altri in rete, devi renderne disponibile il codice con la stessa licenza. Il programma è fornito senza garanzie.
 
 La licenza non riguarda il logo del Liceo Norberto Rosa, né i componenti di terzi, che mantengono le proprie:
