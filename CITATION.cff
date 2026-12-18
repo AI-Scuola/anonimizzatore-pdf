@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se usi o riprendi questo software, cita gli autori come indicato qui."
+type: software
+title: "Anonimizzatore PDF"
+abstract: "Trova i nomi di persona in un PDF, anche scansionato, e li oscura in modo permanente."
+authors:
+  - given-names: Enrico
+    family-names: Bassi
+  - name: "Liceo Norberto Rosa"
+repository-code: "https://github.com/AI-Scuola/anonimizzatore-pdf"
+license: AGPL-3.0-only

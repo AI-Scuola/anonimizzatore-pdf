@@ -1,5 +1,7 @@
 # Anonimizzatore PDF
 
+**Autori:** Enrico Bassi e Liceo Norberto Rosa
+
 Apre un PDF, trova i nomi di persona e produce un nuovo PDF in cui sono oscurati in modo permanente:
 
 - **nero**: nomi e cognomi riconosciuti con certezza, eliminati dal documento;
